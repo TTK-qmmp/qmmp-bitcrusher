@@ -52,7 +52,11 @@ void BitcrusherPlugin::applyEffect(Buffer *b)
     m_mutex.unlock();
 }
 
+#if QMMP_VERSION_INT < 0x20500
 void BitcrusherPlugin::configure(quint32 freq, ChannelMap map)
+#else
+void BitcrusherPlugin::configure(quint32 freq, const ChannelMap &map)
+#endif
 {
     if(channels() != map.count())
     {
